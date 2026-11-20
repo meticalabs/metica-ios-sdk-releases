@@ -5,6 +5,8 @@
 import AdSupport
 import AppTrackingTransparency
 import Combine
+import CoreFoundation
+import CoreML
 import CoreTelephony
 import CryptoKit
 import Foundation
@@ -17,12 +19,12 @@ import _StringProcessing
 import _SwiftConcurrencyShims
 import os.log
 import os
+import zlib
 extension MeticaSDKFramework.MeticaAdFormatType {
   public var size: CoreFoundation.CGSize {
     get
   }
 }
-public typealias Payload = [Swift.String : Any]
 public protocol MeticaAd : Swift.CustomStringConvertible {
   var adUnitId: Swift.String { get }
   var revenue: Swift.Double { get }
@@ -51,6 +53,9 @@ public protocol MeticaAd : Swift.CustomStringConvertible {
   #if compiler(>=5.3) && $NonescapableTypes
   var latency: Swift.Int64? { get }
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  var dspName: Swift.String? { get }
+  #endif
 }
 public struct MeticaAdWaterfallInfo : Swift.Codable, Swift.Equatable, Swift.Hashable {
   public let name: Swift.String
@@ -77,8 +82,15 @@ public struct MeticaAdNetworkResponse : Swift.Codable, Swift.Equatable, Swift.Ha
   public let latencyMillis: Swift.Int64
   public let errorCode: Swift.Int?
   public let errorMessage: Swift.String?
+  public var credentials: [Swift.String : Any] {
+    get
+  }
+  public let mediatedNetworkErrorCode: Swift.Int?
+  public let mediatedNetworkErrorMessage: Swift.String?
+  public let adLoadFailureInfo: Swift.String?
+  public let errorLatencyMillis: Swift.Int64?
   #if compiler(>=5.3) && $NonescapableTypes
-  public init(adLoadState: Swift.String, networkName: Swift.String, adapterClassName: Swift.String, adapterVersion: Swift.String, sdkVersion: Swift.String, initializationStatus: Swift.Int, isBidding: Swift.Bool, latencyMillis: Swift.Int64, errorCode: Swift.Int?, errorMessage: Swift.String?)
+  public init(adLoadState: Swift.String, networkName: Swift.String, adapterClassName: Swift.String, adapterVersion: Swift.String, sdkVersion: Swift.String, initializationStatus: Swift.Int, isBidding: Swift.Bool, latencyMillis: Swift.Int64, errorCode: Swift.Int?, errorMessage: Swift.String?, credentials: [Swift.String : Any] = [:], mediatedNetworkErrorCode: Swift.Int? = nil, mediatedNetworkErrorMessage: Swift.String? = nil, adLoadFailureInfo: Swift.String? = nil, errorLatencyMillis: Swift.Int64? = nil)
   #endif
   public static func == (a: MeticaSDKFramework.MeticaAdNetworkResponse, b: MeticaSDKFramework.MeticaAdNetworkResponse) -> Swift.Bool
   public func encode(to encoder: any Swift.Encoder) throws
@@ -89,8 +101,25 @@ public struct MeticaAdNetworkResponse : Swift.Codable, Swift.Equatable, Swift.Ha
   public init(from decoder: any Swift.Decoder) throws
 }
 extension MeticaSDKFramework.MeticaAd {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public var dspName: Swift.String? {
+    get
+  }
+  #endif
   public var description: Swift.String {
     get
+  }
+}
+public struct MeticaAdConfig {
+  public let dynamicBidFloor: Swift.Double?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(dynamicBidFloor: Swift.Double?)
+  #endif
+  @_hasMissingDesignatedInitializers public class Builder {
+    @discardableResult
+    public func setDynamicBidFloor(_ price: Swift.Double) -> MeticaSDKFramework.MeticaAdConfig.Builder
+    public func build() -> MeticaSDKFramework.MeticaAdConfig
+    @objc deinit
   }
 }
 public struct MeticaAdError : Swift.Codable, Swift.Equatable, Swift.Hashable {
@@ -112,9 +141,6 @@ public struct MeticaAdError : Swift.Codable, Swift.Equatable, Swift.Hashable {
   }
   public init(from decoder: any Swift.Decoder) throws
 }
-public protocol MeticaAdsExpirationCallback {
-  func onExpiredAdReloaded(expiredAd: any MeticaSDKFramework.MeticaAd, newAd: any MeticaSDKFramework.MeticaAd)
-}
 public enum MeticaAdFormatType : Swift.Equatable {
   case INTER
   case REWARDED
@@ -125,25 +151,6 @@ public enum MeticaAdFormatType : Swift.Equatable {
   public var hashValue: Swift.Int {
     get
   }
-}
-public protocol MeticaAnalytics {
-  #if compiler(>=5.3) && $NonescapableTypes
-  func logPurchaseEvent(productId: Swift.String, currency: Swift.String, amount: Swift.Double, status: Swift.String, errorCode: Swift.String?, referenceId: Swift.String?, customPayload: MeticaSDKFramework.Payload?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  func logSessionStartEvent(customPayload: MeticaSDKFramework.Payload?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  func logInstallEvent(customPayload: MeticaSDKFramework.Payload?)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  func logImpressionEvent(value: Swift.Double, type: Swift.String, mediator: Swift.String, source: Swift.String, placement: Swift.String?, customPayload: MeticaSDKFramework.Payload?)
-  #endif
-  func logFullStateUpdateEvent(attributes: MeticaSDKFramework.Payload)
-  func logPartialStateUpdateEvent(attributes: MeticaSDKFramework.Payload)
-  #if compiler(>=5.3) && $NonescapableTypes
-  func logCustomEvent(eventType: MeticaSDKFramework.EventType, properties: MeticaSDKFramework.Payload?)
-  #endif
 }
 public protocol MeticaAds {
   func createBannerOrMrecAdView(adUnitId: Swift.String, adFormat: MeticaSDKFramework.MeticaAdFormatType) -> any MeticaSDKFramework.MeticaAdView
@@ -184,6 +191,9 @@ extension MeticaSDKFramework.MeticaAds {
 public protocol MeticaAdsBannerCallback : MeticaSDKFramework.MeticaAdsLoadCallback {
   func onAdClicked(meticaAd: any MeticaSDKFramework.MeticaAd)
   func onAdRevenuePaid(meticaAd: any MeticaSDKFramework.MeticaAd)
+}
+public protocol MeticaAdsExpirationCallback {
+  func onExpiredAdReloaded(expiredAd: any MeticaSDKFramework.MeticaAd, newAd: any MeticaSDKFramework.MeticaAd)
 }
 extension MeticaSDKFramework.MeticaAdFormatType {
   public var name: Swift.String {
@@ -236,17 +246,24 @@ extension MeticaSDKFramework.MeticaAdView {
   public func setPlacement(placement: Swift.String?)
   #endif
 }
-public struct MeticaAdConfig {
-  public let dynamicBidFloor: Swift.Double?
+public protocol MeticaAnalytics {
   #if compiler(>=5.3) && $NonescapableTypes
-  public init(dynamicBidFloor: Swift.Double?)
+  func logPurchaseEvent(productId: Swift.String, currency: Swift.String, amount: Swift.Double, status: Swift.String, errorCode: Swift.String?, referenceId: Swift.String?, customPayload: MeticaSDKFramework.Payload?)
   #endif
-  @_hasMissingDesignatedInitializers public class Builder {
-    @discardableResult
-    public func setDynamicBidFloor(_ price: Swift.Double) -> MeticaSDKFramework.MeticaAdConfig.Builder
-    public func build() -> MeticaSDKFramework.MeticaAdConfig
-    @objc deinit
-  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  func logSessionStartEvent(customPayload: MeticaSDKFramework.Payload?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func logInstallEvent(customPayload: MeticaSDKFramework.Payload?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func logImpressionEvent(value: Swift.Double, type: Swift.String, mediator: Swift.String, source: Swift.String, placement: Swift.String?, customPayload: MeticaSDKFramework.Payload?)
+  #endif
+  func logFullStateUpdateEvent(attributes: MeticaSDKFramework.Payload)
+  func logPartialStateUpdateEvent(attributes: MeticaSDKFramework.Payload)
+  #if compiler(>=5.3) && $NonescapableTypes
+  func logCustomEvent(eventType: MeticaSDKFramework.EventType, properties: MeticaSDKFramework.Payload?)
+  #endif
 }
 public protocol MeticaApplovinFunctions {
   func isTablet() -> Swift.Bool
@@ -335,6 +352,11 @@ public enum MeticaMediationType : Swift.String, Swift.Equatable, Swift.Hashable 
     get
   }
 }
+public protocol MeticaPrivacySettings {
+  func setHasUserConsent(isConsent: Swift.Bool)
+  func setDoNotSell(isDoNotSell: Swift.Bool)
+}
+public typealias Payload = [Swift.String : Any]
 public enum EventPriority : Swift.CaseIterable {
   case low
   case standard
@@ -367,6 +389,9 @@ public enum EventType : Swift.Equatable, Swift.Hashable {
   case estimatedAdRevenue
   case bidResponse(isFilled: Swift.Bool)
   case eventEviction
+  case loadStrategyApplied
+  case strategyRejected
+  case modelInference
   case custom(eventName: Swift.String)
   public static func == (a: MeticaSDKFramework.EventType, b: MeticaSDKFramework.EventType) -> Swift.Bool
   public func hash(into hasher: inout Swift.Hasher)
@@ -374,19 +399,17 @@ public enum EventType : Swift.Equatable, Swift.Hashable {
     get
   }
 }
-public protocol MeticaPrivacySettings {
-  func setHasUserConsent(isConsent: Swift.Bool)
-  func setDoNotSell(isDoNotSell: Swift.Bool)
-}
 public protocol KeychainWrapperProtocol {
-  func saveToKeychain(key: Swift.String, value: Swift.String)
+  @discardableResult
+  func saveToKeychain(key: Swift.String, value: Swift.String) -> Swift.Bool
   #if compiler(>=5.3) && $NonescapableTypes
   func loadFromKeychain(key: Swift.String) -> Swift.String?
   #endif
 }
 final public class KeychainWrapper : MeticaSDKFramework.KeychainWrapperProtocol {
   public init()
-  final public func saveToKeychain(key: Swift.String, value: Swift.String)
+  @discardableResult
+  final public func saveToKeychain(key: Swift.String, value: Swift.String) -> Swift.Bool
   #if compiler(>=5.3) && $NonescapableTypes
   final public func loadFromKeychain(key: Swift.String) -> Swift.String?
   #endif
@@ -833,13 +856,6 @@ public func ios_logCustomEvent(_ eventName: Swift.UnsafePointer<Swift.CChar>?, _
 @_cdecl("ios_trackEvent")
 public func ios_trackEvent(_ event: Swift.UnsafePointer<Swift.CChar>?, _ parameters: Swift.UnsafePointer<Swift.CChar>?)
 #endif
-public class MeticaExpirationCallbackWrapper : MeticaSDKFramework.MeticaAdsExpirationCallback {
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init(onExpiredAdReloaded: MeticaSDKFramework.OnExpiredAdReloadedDelegate?)
-  #endif
-  public func onExpiredAdReloaded(expiredAd: any MeticaSDKFramework.MeticaAd, newAd: any MeticaSDKFramework.MeticaAd)
-  @objc deinit
-}
 public class MeticaAdsBannerCallbackWrapper : MeticaSDKFramework.MeticaAdsBannerCallback {
   #if compiler(>=5.3) && $NonescapableTypes
   public init(onSuccess: MeticaSDKFramework.OnBannerAdLoadSuccessDelegate?, onFail: MeticaSDKFramework.OnBannerAdLoadFailedDelegate?, onClicked: MeticaSDKFramework.OnBannerAdClickedDelegate?, onRevenue: MeticaSDKFramework.OnBannerAdRevenuePaidDelegate?)
@@ -855,6 +871,13 @@ public class MeticaAdsInitCallbackWrapper : MeticaSDKFramework.MeticaInitCallbac
   public init(onSuccess: MeticaSDKFramework.OnInitializedCallbackDelegate?)
   #endif
   public func onInit(initResponse: MeticaSDKFramework.MeticaInitResponse)
+  @objc deinit
+}
+public class MeticaExpirationCallbackWrapper : MeticaSDKFramework.MeticaAdsExpirationCallback {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(onExpiredAdReloaded: MeticaSDKFramework.OnExpiredAdReloadedDelegate?)
+  #endif
+  public func onExpiredAdReloaded(expiredAd: any MeticaSDKFramework.MeticaAd, newAd: any MeticaSDKFramework.MeticaAd)
   @objc deinit
 }
 public class MeticaLoadAdCallbackWrapper : MeticaSDKFramework.MeticaAdsLoadCallback {
