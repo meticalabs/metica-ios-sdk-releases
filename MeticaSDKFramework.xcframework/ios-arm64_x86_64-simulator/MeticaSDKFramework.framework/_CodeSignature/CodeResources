@@ -6,39 +6,39 @@
 	<dict>
 		<key>Info.plist</key>
 		<data>
-		Cvrlwtdu6vSgbpQ6EVIGtNHTz58=
+		7SKcDqT//zxde2nLBHKHOlVAxaQ=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Info.plist</key>
 		<data>
-		Whny+kpm7rs6KyzzoZsyMxX2Qoc=
+		IAuONYjTgvGT7O1TKxgeZDWF9Os=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Info.plist</key>
 		<data>
-		VKi4aIO6SFj0aDKeA4HnwEbyWmk=
+		QpbDvsGOI56tE09Cwc6Imw9Eqag=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/MeticaSDKFramework</key>
 		<data>
-		A2DTE2cSa674Jxo6HPALBerMPbg=
+		FItjwUea6OT+pl5KtqcL3puSZjQ=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		VDtPk4srLkNnDL018aD2CNE3LL4=
+		dKbY8+/MNdEq+rGTmTiM3CJdFFs=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		q5ftBgdEnPRwY0l0JLg24jtIRPM=
+		jUSgp5+zf2IL5O2HZfdPZvsLKkQ=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		F4R2N1y9gcuAb4E71DKYb1gF3O4=
+		W2K0dVY/j1Fe2xug+QTiXHzXRxA=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		q5ftBgdEnPRwY0l0JLg24jtIRPM=
+		jUSgp5+zf2IL5O2HZfdPZvsLKkQ=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		3ZAjw5qiOGeTOJKrsxclcDz+Onw=
+		sl9IZZ8aJlSWzADfSA85ByG3CgM=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Signatures/AppLovinSDK.xcframework-ios.signature</key>
 		<data>
@@ -50,11 +50,11 @@
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/dSYMs/MeticaSDKFramework.framework.dSYM/Contents/Resources/DWARF/MeticaSDKFramework</key>
 		<data>
-		N4wcD9kKzsSkpPx8nGZkp3RSg9o=
+		Kus770K5EXKP5/3B5yNJ0MN3CyI=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/dSYMs/MeticaSDKFramework.framework.dSYM/Contents/Resources/Relocations/aarch64/MeticaSDKFramework.yml</key>
 		<data>
-		8buQCXqnXOwW6yio2s5sH6Jn94E=
+		oEFAuRhTTkIQJpdAsAmDDoWHA+c=
 		</data>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/dSYMs/MeticaSDKFramework.framework.dSYM/Contents/Resources/Swift/aarch64/AppLovinSDK.swiftinterface</key>
 		<data>
@@ -62,43 +62,43 @@
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		VDtPk4srLkNnDL018aD2CNE3LL4=
+		dKbY8+/MNdEq+rGTmTiM3CJdFFs=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		SPwKaJsWfF8nkyvbCj3v8jsj33Y=
+		8msKRfbER6TqdIts9WebjSYlaUw=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		B+9MKQcB3lv+Jbk/CoRd0CN3TWg=
+		4HMqzQvV5uz0FhCfO2aBOrnbRyc=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		SPwKaJsWfF8nkyvbCj3v8jsj33Y=
+		8msKRfbER6TqdIts9WebjSYlaUw=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		xQorvDE8w6bVKI0hNQAGteRM6sM=
+		e4hr9H8PArRtF+n7mxL1lu90Jnw=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		VDtPk4srLkNnDL018aD2CNE3LL4=
+		dKbY8+/MNdEq+rGTmTiM3CJdFFs=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		BeXFpAX8HVcpi0j3ISudJ5ktW2k=
+		yROs9VnlR5+2yubDzhsJWzUS7to=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		X7hOfG37yMa53dEPU3fDtgf1Ypg=
+		pozuigJfEpYeH3yzOxF1xVkAreY=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		BeXFpAX8HVcpi0j3ISudJ5ktW2k=
+		yROs9VnlR5+2yubDzhsJWzUS7to=
 		</data>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		ckSFPorKuZY7z2P6Of5+jOlR33U=
+		J2sbajSCyKQjo8jRFcFwn8ExVFU=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -107,56 +107,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			v6/bAeKCFaldwsYL5E5mTK4cspsqKupVC8j5didjnLA=
+			VjZxv/DOrKBds9qnqj1XQwjxUl1X7cUaHqX3hndZWCY=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SBortLm0Q/4PuX2N5xLi2lmsccY+yAz3VxeByRS2890=
+			1GQVDttl/wAd2P6fwBx2y68jFNhYqIgA7EpkeBpvKvs=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/MeticaSDKFramework</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QD+p3PheE+S4vJkGUMKbiTvLTyiOKB7mCRpw1aM8yXg=
+			++kXMU/CMY8g94t2ao8UHVZQRqLmthJ1K4IShkWcO9c=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JrU9akGgra0FQvGwrcHZ68tXAPwWW11WwXVn/+pJyfA=
+			yhChVB+4+fGN51bIHqMf07FI3+ZiTG8cjefv1ts69Z4=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xfEDpLyY8EQg+CS9pQbqjnR/SmXs2+ncc7Z3jnOGyag=
+			oly2t3zmnensPpxk8AsgFshZrDFrfFSWRGrPasWb6is=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dQMEroJo+ON+8ftlnNrAv0NYwVpYWA9A4ZDKwvNrED4=
+			ZhfhegmdYXRQEmCIWqlhwm5/+4DFqgj8xfRVFIYgAwI=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xfEDpLyY8EQg+CS9pQbqjnR/SmXs2+ncc7Z3jnOGyag=
+			oly2t3zmnensPpxk8AsgFshZrDFrfFSWRGrPasWb6is=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Products/Library/Frameworks/MeticaSDKFramework.framework/Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LhNzAhzo6eoEfvRdW1yVQyPo6Rc7CspigggCbt6Lpdo=
+			purMmOWLaWuJgvjC0p6BcBDmCm34s/A80SAU8wAeMKk=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/Signatures/AppLovinSDK.xcframework-ios.signature</key>
@@ -177,14 +177,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JqnQcEjtvwvnwfc/QXmPvS1nN6vcUys1yAfbXmRK8c8=
+			UG/a0l8Nfh1/LUkqVDZEYrvLAorK8df7VG7lBHAbQxc=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/dSYMs/MeticaSDKFramework.framework.dSYM/Contents/Resources/Relocations/aarch64/MeticaSDKFramework.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XabXwigs3s7Qn9xVS7WBQfrZZviE9VhSUvGpgYVIA3Q=
+			4lmvkA+qgsEsLAG4h3M/xix05eDZ8BlWep9yrX3GOL8=
 			</data>
 		</dict>
 		<key>MeticaSDKFramework-iOSDevices.xcarchive/dSYMs/MeticaSDKFramework.framework.dSYM/Contents/Resources/Swift/aarch64/AppLovinSDK.swiftinterface</key>
@@ -198,70 +198,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JrU9akGgra0FQvGwrcHZ68tXAPwWW11WwXVn/+pJyfA=
+			yhChVB+4+fGN51bIHqMf07FI3+ZiTG8cjefv1ts69Z4=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eCYIreOOXuovCeVI3qEU8qwlkKpshz56myEy19j1zz4=
+			IAFm3kQSuufQgl6d85xU0m4C/yPJpbeuKAGf7mv7A1o=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/FD/+S+mAa35Hjz4RconeYf5+FB+6aZL883aqMJwAVw=
+			sCuR5Sb65vRfh5l8Gi9XlDi6Zf0G+BUVRgB9kxu6IiQ=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eCYIreOOXuovCeVI3qEU8qwlkKpshz56myEy19j1zz4=
+			IAFm3kQSuufQgl6d85xU0m4C/yPJpbeuKAGf7mv7A1o=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sohyoUPr+53NhTaNaRlI1OS6ZvXsvl615JkN5MDg1U8=
+			g9yoEoZ/TmJCtFjF/aG1JHJek5phYpx+TPEme6K4tDc=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JrU9akGgra0FQvGwrcHZ68tXAPwWW11WwXVn/+pJyfA=
+			yhChVB+4+fGN51bIHqMf07FI3+ZiTG8cjefv1ts69Z4=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Z9D6R71sSbd1MtTFojcKKuJwWsLtes94KdlawkFOEAg=
+			JSYoSWjXJ+PbREcyfqes27KgMyELvYo5vRS/svYhZ4k=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MNGeJQkGvS9zdLJub42Wwf7gI5V/NXEP4MSdRKSKyPw=
+			e77dX/n/F04Z0otQr1NcMPUkV4SfWKZLHZcdfNErFxw=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Z9D6R71sSbd1MtTFojcKKuJwWsLtes94KdlawkFOEAg=
+			JSYoSWjXJ+PbREcyfqes27KgMyELvYo5vRS/svYhZ4k=
 			</data>
 		</dict>
 		<key>Modules/MeticaSDKFramework.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TfUFmxf1LiR60kaF3gXybJO2zEwCVZtrlBmtbhl6VD4=
+			KtOzemLV+8sFld/8/Ps+GO3v0mRHDYjPUW++sK6AQJo=
 			</data>
 		</dict>
 	</dict>
